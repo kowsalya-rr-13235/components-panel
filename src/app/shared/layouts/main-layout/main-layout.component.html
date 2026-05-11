@@ -1,0 +1,23 @@
+<app-top-navbar (toggleSidenav)="toggleSidebar()"></app-top-navbar>
+
+<div class="layout-body" [class.collapsed]="sidebarCollapsed" [class.mobile]="isMobile">
+  <!-- Desktop sidebar -->
+  <aside class="sidebar-wrapper" *ngIf="!isMobile">
+    <app-sidebar [collapsed]="sidebarCollapsed"></app-sidebar>
+  </aside>
+
+  <!-- Mobile overlay -->
+  <div class="mobile-overlay"
+       *ngIf="isMobile && mobileOpen"
+       (click)="closeMobileOverlay()"></div>
+  <aside class="sidebar-wrapper mobile-sidebar"
+         *ngIf="isMobile"
+         [class.open]="mobileOpen">
+    <app-sidebar [collapsed]="false"></app-sidebar>
+  </aside>
+
+  <!-- Main content -->
+  <main class="main-content">
+    <router-outlet></router-outlet>
+  </main>
+</div>

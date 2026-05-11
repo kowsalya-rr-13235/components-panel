@@ -1,0 +1,31 @@
+<div class="management-container" *ngIf="!loading && component">
+  <!-- Breadcrumb -->
+  <div class="management-header">
+    <div class="breadcrumb">
+      <button mat-icon-button (click)="goBack()" class="back-btn">
+        <mat-icon>arrow_back</mat-icon>
+      </button>
+      <a routerLink="/components" class="breadcrumb-link">Components</a>
+      <mat-icon class="breadcrumb-sep">chevron_right</mat-icon>
+      <a [routerLink]="['/components', component.id]" class="breadcrumb-link">{{ component.name }}</a>
+      <mat-icon class="breadcrumb-sep">chevron_right</mat-icon>
+      <span class="breadcrumb-current">Properties</span>
+    </div>
+  </div>
+
+  <!-- Page title -->
+  <div class="page-title-row">
+    <div>
+      <h1 class="page-title">{{ component.name }} — Properties</h1>
+      <p class="page-subtitle">Manage input, output, and configuration properties for this component.</p>
+    </div>
+  </div>
+
+  <!-- Property list -->
+  <app-property-list [componentId]="component.id"></app-property-list>
+</div>
+
+<!-- Loading -->
+<div class="loading-state" *ngIf="loading">
+  <mat-spinner diameter="40"></mat-spinner>
+</div>

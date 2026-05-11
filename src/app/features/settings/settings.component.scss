@@ -1,0 +1,47 @@
+@import '../shared-page-styles';
+
+.settings-card {
+  margin-bottom: 24px;
+  max-width: 700px;
+}
+
+.setting-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 8px 0;
+}
+
+.setting-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.setting-label {
+  font-weight: 500;
+  color: #333;
+}
+
+.setting-desc {
+  font-size: 13px;
+  color: #888;
+  margin-top: 2px;
+}
+
+.danger-zone {
+  padding: 8px 0;
+}
+
+.danger-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+
+  p {
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: #888;
+  }
+}

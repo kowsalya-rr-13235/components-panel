@@ -1,0 +1,275 @@
+.detail-container {
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+// Header / breadcrumb
+.detail-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.back-btn {
+  color: #64748b;
+  margin-right: 4px;
+}
+
+.breadcrumb-link {
+  color: #4f46e5;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  &:hover { text-decoration: underline; }
+}
+
+.breadcrumb-sep {
+  color: #cbd5e1;
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+}
+
+.breadcrumb-current {
+  color: #1e293b;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.header-actions {
+  display: flex;
+  gap: 8px;
+}
+
+// Info card
+.info-card {
+  margin-bottom: 20px;
+}
+
+.info-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 24px;
+  flex-wrap: wrap;
+}
+
+.comp-icon-lg {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  background: #eef2ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  mat-icon {
+    font-size: 28px;
+    width: 28px;
+    height: 28px;
+    color: #4f46e5;
+  }
+}
+
+.info-title {
+  flex: 1;
+
+  h1 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+    color: #1e293b;
+    letter-spacing: -0.3px;
+  }
+}
+
+.selector-tag {
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  font-size: 13px;
+  color: #6366f1;
+  margin-top: 2px;
+  display: inline-block;
+}
+
+// Status chip (shared)
+.status-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 4px 14px;
+  border-radius: 20px;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.status-stable {
+  background: #ecfdf5; color: #059669;
+  .status-dot { background: #10b981; }
+}
+.status-beta {
+  background: #fffbeb; color: #d97706;
+  .status-dot { background: #f59e0b; }
+}
+.status-alpha {
+  background: #eff6ff; color: #2563eb;
+  .status-dot { background: #3b82f6; }
+}
+.status-deprecated {
+  background: #fef2f2; color: #dc2626;
+  .status-dot { background: #ef4444; }
+}
+
+// Info body
+.info-body {
+  padding: 20px 24px;
+}
+
+.description {
+  font-size: 15px;
+  color: #475569;
+  line-height: 1.6;
+  margin: 0 0 24px;
+}
+
+.meta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+.meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.meta-label {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #94a3b8;
+}
+
+.meta-value {
+  font-size: 14px;
+  font-weight: 500;
+  color: #1e293b;
+}
+
+.version-val {
+  color: #6366f1;
+  font-weight: 600;
+}
+
+.code-val {
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  font-size: 13px;
+  color: #475569;
+}
+
+// Properties section
+.properties-section {
+  margin-bottom: 20px;
+}
+
+.section-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.section-heading {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+// Section grid
+.section-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 16px;
+}
+
+.section-card {
+  min-height: 160px;
+}
+
+.section-icon {
+  background: #f1f5f9 !important;
+  color: #475569 !important;
+}
+
+.code-block {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 16px;
+  margin-top: 12px;
+  overflow-x: auto;
+
+  code {
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+    font-size: 13px;
+    color: #334155;
+  }
+}
+
+.changelog-empty {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 24px 0;
+  color: #94a3b8;
+  font-size: 14px;
+
+  mat-icon {
+    font-size: 20px;
+    width: 20px;
+    height: 20px;
+  }
+}
+
+// Loading
+.loading-state {
+  display: flex;
+  justify-content: center;
+  padding: 80px 0;
+}
+
+@media (max-width: 600px) {
+  .info-header {
+    padding: 16px;
+  }
+
+  .info-body {
+    padding: 16px;
+  }
+
+  .meta-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .section-grid {
+    grid-template-columns: 1fr;
+  }
+}

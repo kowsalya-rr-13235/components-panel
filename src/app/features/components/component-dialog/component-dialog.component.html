@@ -1,0 +1,61 @@
+<h2 mat-dialog-title class="dialog-title">
+  <mat-icon class="title-icon">{{ isEdit ? 'edit' : 'add_circle' }}</mat-icon>
+  {{ isEdit ? 'Edit Component' : 'Register New Component' }}
+</h2>
+
+<mat-dialog-content class="dialog-content">
+  <form [formGroup]="form" class="form-grid">
+    <mat-form-field appearance="outline">
+      <mat-label>Component Name</mat-label>
+      <input matInput formControlName="name" placeholder="e.g. DatePicker">
+      <mat-error *ngIf="form.get('name')?.hasError('required')">Name is required</mat-error>
+      <mat-error *ngIf="form.get('name')?.hasError('minlength')">Minimum 2 characters</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Selector</mat-label>
+      <input matInput formControlName="selector" placeholder="e.g. app-date-picker">
+      <mat-error *ngIf="form.get('selector')?.hasError('required')">Selector is required</mat-error>
+      <mat-error *ngIf="form.get('selector')?.hasError('pattern')">Must be lowercase kebab-case starting with a letter</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-span">
+      <mat-label>Description</mat-label>
+      <textarea matInput formControlName="description" rows="3" placeholder="Brief description of the component"></textarea>
+      <mat-hint align="end">{{ form.get('description')?.value?.length || 0 }} / 300</mat-hint>
+      <mat-error *ngIf="form.get('description')?.hasError('required')">Description is required</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Owner</mat-label>
+      <mat-select formControlName="owner">
+        <mat-option *ngFor="let o of owners" [value]="o">{{ o }}</mat-option>
+      </mat-select>
+      <mat-error *ngIf="form.get('owner')?.hasError('required')">Owner is required</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Version</mat-label>
+      <input matInput formControlName="version" placeholder="e.g. 1.0.0">
+      <mat-error *ngIf="form.get('version')?.hasError('required')">Version is required</mat-error>
+      <mat-error *ngIf="form.get('version')?.hasError('pattern')">Must be semver (e.g. 1.0.0)</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Status</mat-label>
+      <mat-select formControlName="status">
+        <mat-option *ngFor="let s of statuses" [value]="s">
+          {{ s | titlecase }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end" class="dialog-actions">
+  <button mat-button (click)="cancel()" class="cancel-btn">Cancel</button>
+  <button mat-raised-button color="primary" (click)="save()" class="save-btn">
+    <mat-icon>{{ isEdit ? 'save' : 'add' }}</mat-icon>
+    {{ isEdit ? 'Save Changes' : 'Register' }}
+  </button>
+</mat-dialog-actions>

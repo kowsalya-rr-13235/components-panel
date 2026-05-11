@@ -1,0 +1,144 @@
+$sidebar-width: 260px;
+$sidebar-collapsed-width: 68px;
+$primary: #4f46e5;
+$primary-light: rgba(79, 70, 229, 0.08);
+$text-primary: #1e293b;
+$text-secondary: #64748b;
+$border: #e2e8f0;
+$hover-bg: #f1f5f9;
+$transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+
+:host {
+  display: block;
+  height: 100%;
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: $sidebar-width;
+  background: #ffffff;
+  border-right: 1px solid $border;
+  overflow-x: hidden;
+  overflow-y: auto;
+  transition: width $transition;
+
+  &.collapsed {
+    width: $sidebar-collapsed-width;
+
+    .nav-item {
+      justify-content: center;
+      padding: 0 12px;
+    }
+  }
+}
+
+// Header / Logo
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  padding: 20px 18px;
+  gap: 12px;
+  min-height: 64px;
+  border-bottom: 1px solid $border;
+}
+
+.logo-icon {
+  font-size: 28px;
+  width: 28px;
+  height: 28px;
+  color: $primary;
+  flex-shrink: 0;
+}
+
+.logo-text {
+  font-size: 16px;
+  font-weight: 700;
+  color: $text-primary;
+  white-space: nowrap;
+  letter-spacing: -0.3px;
+}
+
+// Section labels
+.nav-section {
+  padding: 16px 12px 8px;
+  flex: 0 0 auto;
+}
+
+.nav-bottom {
+  margin-top: auto;
+  border-top: 1px solid $border;
+}
+
+.nav-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  color: $text-secondary;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  padding: 0 10px 10px;
+  white-space: nowrap;
+}
+
+// Nav items
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 14px;
+  height: 42px;
+  border-radius: 10px;
+  color: $text-secondary;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  margin-bottom: 2px;
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+
+  &:hover {
+    background: $hover-bg;
+    color: $text-primary;
+  }
+
+  &.active {
+    background: $primary-light;
+    color: $primary;
+
+    .nav-icon {
+      color: $primary;
+    }
+
+    .nav-text {
+      font-weight: 600;
+    }
+  }
+}
+
+.nav-icon {
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  color: $text-secondary;
+  transition: color 0.15s ease;
+}
+
+.nav-text {
+  font-size: 14px;
+  font-weight: 500;
+  transition: opacity 0.15s ease;
+}
+
+.badge {
+  margin-left: auto;
+  background: #ef4444;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 1px 7px;
+  border-radius: 10px;
+  line-height: 18px;
+}

@@ -1,0 +1,58 @@
+@import '../shared-page-styles';
+
+.table-card {
+  border-radius: 12px;
+}
+
+.full-width-table {
+  width: 100%;
+}
+
+.user-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.name-cell {
+  font-weight: 500;
+  color: #1e293b;
+}
+
+.email-cell {
+  color: #64748b;
+}
+
+.role-admin {
+  background-color: #eef2ff !important;
+  color: #4338ca !important;
+}
+
+.role-editor {
+  background-color: #ecfdf5 !important;
+  color: #059669 !important;
+}
+
+.role-viewer {
+  background-color: #f8fafc !important;
+  color: #64748b !important;
+}
+
+.status-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #cbd5e1;
+  margin-right: 6px;
+
+  &.active {
+    background: #22c55e;
+  }
+}

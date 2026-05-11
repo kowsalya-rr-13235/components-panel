@@ -1,0 +1,63 @@
+.management-container {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.management-header {
+  margin-bottom: 20px;
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.back-btn {
+  color: #64748b;
+  margin-right: 4px;
+}
+
+.breadcrumb-link {
+  color: #4f46e5;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  &:hover { text-decoration: underline; }
+}
+
+.breadcrumb-sep {
+  color: #cbd5e1;
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+}
+
+.breadcrumb-current {
+  color: #1e293b;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.page-title-row {
+  margin-bottom: 24px;
+}
+
+.page-title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.page-subtitle {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: #64748b;
+}
+
+.loading-state {
+  display: flex;
+  justify-content: center;
+  padding: 80px 0;
+}

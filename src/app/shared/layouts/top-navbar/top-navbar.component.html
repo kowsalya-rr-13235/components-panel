@@ -1,0 +1,48 @@
+<header class="top-navbar">
+  <div class="navbar-left">
+    <button mat-icon-button class="menu-btn" (click)="toggleSidenav.emit()">
+      <mat-icon>menu</mat-icon>
+    </button>
+    <div class="search-box">
+      <mat-icon class="search-icon">search</mat-icon>
+      <input type="text" placeholder="Search anything..." class="search-input" />
+    </div>
+  </div>
+
+  <div class="navbar-right">
+    <button mat-icon-button (click)="themeService.toggleTheme()" class="toolbar-btn">
+      <mat-icon>{{ (themeService.mode$ | async) === 'dark' ? 'light_mode' : 'dark_mode' }}</mat-icon>
+    </button>
+
+    <button mat-icon-button class="toolbar-btn" matBadge="3" matBadgeColor="warn" matBadgeSize="small">
+      <mat-icon>notifications_none</mat-icon>
+    </button>
+
+    <div class="divider-v"></div>
+
+    <button mat-button class="user-btn" [matMenuTriggerFor]="userMenu">
+      <div class="avatar">A</div>
+      <div class="user-info">
+        <span class="user-name">Admin User</span>
+        <span class="user-role">Administrator</span>
+      </div>
+      <mat-icon class="dropdown-icon">expand_more</mat-icon>
+    </button>
+
+    <mat-menu #userMenu="matMenu" xPosition="before">
+      <button mat-menu-item>
+        <mat-icon>person_outline</mat-icon>
+        <span>My Profile</span>
+      </button>
+      <button mat-menu-item>
+        <mat-icon>settings</mat-icon>
+        <span>Account Settings</span>
+      </button>
+      <mat-divider></mat-divider>
+      <button mat-menu-item class="logout-item">
+        <mat-icon>logout</mat-icon>
+        <span>Sign Out</span>
+      </button>
+    </mat-menu>
+  </div>
+</header>

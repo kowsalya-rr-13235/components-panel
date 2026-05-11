@@ -1,0 +1,82 @@
+<div class="preview-dialog">
+  <!-- Header -->
+  <div class="preview-header">
+    <h2 mat-dialog-title class="dialog-title">Icon Preview</h2>
+    <button mat-icon-button (click)="close()">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
+  <mat-dialog-content>
+    <!-- Large preview -->
+    <div class="preview-stage">
+      <div class="preview-icon-box">
+        <mat-icon class="preview-icon-lg">{{ icon.materialIcon }}</mat-icon>
+      </div>
+      <div class="preview-sizes">
+        <div class="size-sample" *ngFor="let s of [18, 24, 36, 48]">
+          <mat-icon [style.font-size.px]="s" [style.width.px]="s" [style.height.px]="s">{{ icon.materialIcon }}</mat-icon>
+          <span>{{ s }}px</span>
+        </div>
+      </div>
+    </div>
+
+    <mat-divider></mat-divider>
+
+    <!-- Details -->
+    <div class="detail-grid">
+      <div class="detail-item">
+        <span class="detail-label">Name</span>
+        <span class="detail-value">{{ icon.name }}</span>
+      </div>
+      <div class="detail-item">
+        <span class="detail-label">Material Icon</span>
+        <code class="detail-value code-val">{{ icon.materialIcon }}</code>
+      </div>
+      <div class="detail-item">
+        <span class="detail-label">Category</span>
+        <span class="detail-value">{{ icon.category }}</span>
+      </div>
+      <div class="detail-item">
+        <span class="detail-label">Status</span>
+        <span class="status-chip" [class]="'status-' + icon.status">{{ icon.status | titlecase }}</span>
+      </div>
+      <div class="detail-item">
+        <span class="detail-label">Requester</span>
+        <span class="detail-value">{{ icon.requester }}</span>
+      </div>
+      <div class="detail-item">
+        <span class="detail-label">Developer</span>
+        <span class="detail-value">{{ icon.assignedDeveloper }}</span>
+      </div>
+      <div class="detail-item">
+        <span class="detail-label">Uploaded</span>
+        <span class="detail-value">{{ icon.uploadedDate }}</span>
+      </div>
+      <div class="detail-item">
+        <span class="detail-label">File Size</span>
+        <span class="detail-value">{{ icon.fileSize }}</span>
+      </div>
+    </div>
+
+    <!-- Tags -->
+    <div class="tags-row" *ngIf="icon.tags.length">
+      <span class="detail-label">Tags</span>
+      <mat-chip-set>
+        <mat-chip *ngFor="let tag of icon.tags" class="tag-chip">{{ tag }}</mat-chip>
+      </mat-chip-set>
+    </div>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button mat-button *ngIf="icon.status === 'pending'" color="primary" (click)="approve()">
+      <mat-icon>check_circle</mat-icon> Approve
+    </button>
+    <button mat-button *ngIf="icon.status === 'approved'" color="warn" (click)="deprecate()">
+      <mat-icon>archive</mat-icon> Deprecate
+    </button>
+    <button mat-button color="warn" (click)="deleteIcon()">
+      <mat-icon>delete_outline</mat-icon> Delete
+    </button>
+  </mat-dialog-actions>
+</div>

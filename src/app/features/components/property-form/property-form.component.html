@@ -1,0 +1,59 @@
+<form [formGroup]="form" (ngSubmit)="submit()" class="property-form">
+  <h3 class="form-title">
+    <mat-icon>{{ isEdit ? 'edit' : 'add_circle_outline' }}</mat-icon>
+    {{ isEdit ? 'Edit Property' : 'Add Property' }}
+  </h3>
+
+  <div class="form-grid">
+    <!-- Property Name -->
+    <mat-form-field appearance="outline">
+      <mat-label>Property Name</mat-label>
+      <input matInput formControlName="name" placeholder="e.g. disabled">
+      <mat-icon matPrefix>label</mat-icon>
+      <mat-error *ngIf="form.get('name')?.hasError('required')">Name is required</mat-error>
+      <mat-error *ngIf="form.get('name')?.hasError('pattern')">Must start with a letter, alphanumeric only</mat-error>
+    </mat-form-field>
+
+    <!-- Type -->
+    <mat-form-field appearance="outline">
+      <mat-label>Type</mat-label>
+      <mat-select formControlName="type">
+        <mat-option *ngFor="let t of types" [value]="t">{{ t }}</mat-option>
+      </mat-select>
+      <mat-icon matPrefix>data_object</mat-icon>
+      <mat-error *ngIf="form.get('type')?.hasError('required')">Type is required</mat-error>
+    </mat-form-field>
+
+    <!-- Default Value -->
+    <mat-form-field appearance="outline">
+      <mat-label>Default Value</mat-label>
+      <input matInput formControlName="defaultValue" placeholder="e.g. false">
+      <mat-icon matPrefix>data_usage</mat-icon>
+    </mat-form-field>
+
+    <!-- Required Checkbox -->
+    <div class="checkbox-field">
+      <mat-checkbox formControlName="required" color="primary">Required property</mat-checkbox>
+    </div>
+  </div>
+
+  <!-- Description (full width) -->
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Description</mat-label>
+    <textarea matInput formControlName="description" rows="3"
+              placeholder="Describe the property's purpose and usage"></textarea>
+    <mat-icon matPrefix>description</mat-icon>
+    <mat-hint align="end">{{ form.get('description')?.value?.length || 0 }} / 250</mat-hint>
+    <mat-error *ngIf="form.get('description')?.hasError('required')">Description is required</mat-error>
+    <mat-error *ngIf="form.get('description')?.hasError('maxlength')">Maximum 250 characters</mat-error>
+  </mat-form-field>
+
+  <!-- Actions -->
+  <div class="form-actions">
+    <button mat-button type="button" (click)="cancel()">Cancel</button>
+    <button mat-flat-button color="primary" type="submit">
+      <mat-icon>{{ isEdit ? 'save' : 'add' }}</mat-icon>
+      {{ isEdit ? 'Save Changes' : 'Add Property' }}
+    </button>
+  </div>
+</form>

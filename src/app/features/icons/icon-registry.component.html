@@ -1,0 +1,92 @@
+<div class="page-container">
+  <!-- Header -->
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">Icon Registry</h1>
+      <p class="page-subtitle">Browse, manage, and request icons for your applications</p>
+    </div>
+    <button mat-flat-button color="primary" (click)="openRequestDialog()">
+      <mat-icon>add_circle_outline</mat-icon> Request New Icon
+    </button>
+  </div>
+
+  <!-- Filters row -->
+  <div class="filters-row">
+    <mat-form-field appearance="outline" class="search-field">
+      <mat-label>Search icons...</mat-label>
+      <input matInput [(ngModel)]="searchQuery"
+             (ngModelChange)="onSearchChange($event)"
+             placeholder="Search by name or tag">
+      <mat-icon matPrefix>search</mat-icon>
+      <button mat-icon-button matSuffix *ngIf="searchQuery" (click)="searchQuery=''; loadIcons()">
+        <mat-icon>close</mat-icon>
+      </button>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="category-select">
+      <mat-label>Category</mat-label>
+      <mat-select [(ngModel)]="categoryFilter" (ngModelChange)="onCategoryChange()">
+        <mat-option value="">All Categories</mat-option>
+        <mat-option *ngFor="let cat of categories" [value]="cat">{{ cat }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <button mat-stroked-button *ngIf="hasActiveFilters" (click)="clearFilters()" class="clear-btn">
+      <mat-icon>filter_list_off</mat-icon> Clear
+    </button>
+  </div>
+
+  <!-- Status tabs -->
+  <mat-tab-group (selectedIndexChange)="onStatusTabChange($event)" class="status-tabs" animationDuration="200ms">
+    <mat-tab *ngFor="let tab of statusTabs">
+      <ng-template mat-tab-label>
+        <span class="tab-label">{{ tab.label }}</span>
+        <span class="tab-count" [class]="'count-' + (tab.value || 'all')">{{ getStatusTabCount(tab) }}</span>
+      </ng-template>
+    </mat-tab>
+  </mat-tab-group>
+
+  <!-- Loading -->
+  <div class="loading-wrapper" *ngIf="loading">
+    <mat-spinner diameter="40"></mat-spinner>
+  </div>
+
+  <!-- Empty state -->
+  <div class="empty-state" *ngIf="!loading && icons.length === 0">
+    <mat-icon>image_not_supported</mat-icon>
+    <h3>No icons found</h3>
+    <p>Try adjusting your search or filters</p>
+  </div>
+
+  <!-- Icon grid -->
+  <div class="icon-grid" *ngIf="!loading && icons.length > 0">
+    <mat-card *ngFor="let icon of icons" class="icon-card" (click)="openPreview(icon)"
+              [matTooltip]="icon.name + ' — ' + icon.category">
+      <!-- Status indicator -->
+      <span class="card-status" [class]="'status-' + icon.status"></span>
+
+      <mat-card-content class="icon-content">
+        <mat-icon class="preview-icon">{{ icon.materialIcon }}</mat-icon>
+        <span class="icon-name">{{ icon.name }}</span>
+        <span class="icon-category">{{ icon.category }}</span>
+
+        <!-- Requester & developer -->
+        <div class="icon-meta">
+          <span class="meta-person" matTooltip="Requester">
+            <mat-icon class="meta-icon">person_outline</mat-icon>
+            {{ icon.requester }}
+          </span>
+          <span class="meta-person" matTooltip="Developer">
+            <mat-icon class="meta-icon">code</mat-icon>
+            {{ icon.assignedDeveloper }}
+          </span>
+        </div>
+      </mat-card-content>
+
+      <!-- Status badge -->
+      <div class="status-badge" [class]="'badge-' + icon.status">
+        {{ icon.status | titlecase }}
+      </div>
+    </mat-card>
+  </div>
+</div>

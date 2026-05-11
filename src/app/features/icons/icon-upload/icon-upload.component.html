@@ -1,0 +1,29 @@
+<div class="upload-zone"
+     [class.drag-over]="dragOver"
+     (dragover)="onDragOver($event)"
+     (dragleave)="onDragLeave($event)"
+     (drop)="onDrop($event)">
+
+  <!-- No file selected -->
+  <div class="upload-prompt" *ngIf="!selectedFile">
+    <mat-icon class="upload-icon">cloud_upload</mat-icon>
+    <p class="upload-text">Drag & drop an icon file here</p>
+    <span class="upload-hint">SVG, PNG, or JPEG — max 500 KB</span>
+    <button mat-stroked-button color="primary" (click)="fileInput.click()" class="browse-btn">
+      <mat-icon>folder_open</mat-icon> Browse Files
+    </button>
+    <input #fileInput type="file" accept=".svg,.png,.jpg,.jpeg" hidden (change)="onFileInput($event)">
+  </div>
+
+  <!-- File selected -->
+  <div class="upload-preview" *ngIf="selectedFile">
+    <mat-icon class="file-icon">insert_drive_file</mat-icon>
+    <div class="file-info">
+      <span class="file-name">{{ selectedFile.name }}</span>
+      <span class="file-meta">{{ formatSize(selectedFile.size) }} · {{ selectedFile.type }}</span>
+    </div>
+    <button mat-icon-button (click)="removeFile()" class="remove-btn">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+</div>

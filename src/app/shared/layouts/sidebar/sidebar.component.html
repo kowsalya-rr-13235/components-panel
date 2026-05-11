@@ -1,0 +1,36 @@
+<nav class="sidebar" [class.collapsed]="collapsed">
+  <!-- Logo -->
+  <div class="sidebar-header">
+    <mat-icon class="logo-icon">view_in_ar</mat-icon>
+    <span class="logo-text" *ngIf="!collapsed">Components Panel</span>
+  </div>
+
+  <!-- Main nav -->
+  <div class="nav-section">
+    <span class="nav-label" *ngIf="!collapsed">MENU</span>
+    <a *ngFor="let item of mainNavItems"
+       class="nav-item"
+       [routerLink]="item.route"
+       routerLinkActive="active"
+       [matTooltip]="collapsed ? item.label : ''"
+       matTooltipPosition="right">
+      <mat-icon class="nav-icon">{{ item.icon }}</mat-icon>
+      <span class="nav-text" *ngIf="!collapsed">{{ item.label }}</span>
+      <span class="badge" *ngIf="item.badge && !collapsed">{{ item.badge }}</span>
+    </a>
+  </div>
+
+  <!-- Bottom nav -->
+  <div class="nav-section nav-bottom">
+    <span class="nav-label" *ngIf="!collapsed">GENERAL</span>
+    <a *ngFor="let item of bottomNavItems"
+       class="nav-item"
+       [routerLink]="item.route"
+       routerLinkActive="active"
+       [matTooltip]="collapsed ? item.label : ''"
+       matTooltipPosition="right">
+      <mat-icon class="nav-icon">{{ item.icon }}</mat-icon>
+      <span class="nav-text" *ngIf="!collapsed">{{ item.label }}</span>
+    </a>
+  </div>
+</nav>

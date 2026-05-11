@@ -1,0 +1,35 @@
+@import '../shared-page-styles';
+
+.full-width-table {
+  width: 100%;
+}
+
+.type-feature {
+  background-color: #e3f2fd !important;
+  color: #1565c0 !important;
+}
+
+.type-bug {
+  background-color: #fce4ec !important;
+  color: #c62828 !important;
+}
+
+.type-enhancement {
+  background-color: #f3e5f5 !important;
+  color: #6a1b9a !important;
+}
+
+.status-open {
+  background-color: #e8f5e9 !important;
+  color: #2e7d32 !important;
+}
+
+.status-in-progress {
+  background-color: #fff3e0 !important;
+  color: #e65100 !important;
+}
+
+.status-closed {
+  background-color: #eceff1 !important;
+  color: #546e7a !important;
+}
